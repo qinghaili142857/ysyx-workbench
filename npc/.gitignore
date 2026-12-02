@@ -10,5 +10,6 @@
 !.gitignore
 !README.md
 !AGENTS.md
-build/
+!/constr/*.nxdc
 /obj_dir/
+/build/

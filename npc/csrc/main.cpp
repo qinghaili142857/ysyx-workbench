@@ -1,49 +1,20 @@
-#include "Vtop.h"
-#include "verilated.h"
-#include "verilated_fst_c.h"
+#include <nvboard.h>
+#include <Vtop.h>
 
-#include <cstdio>
-#include <cstdlib>
-#include <cassert>
+Vtop dut;
 
-int main(int argc, char** argv) {
-    VerilatedContext* contextp = new VerilatedContext;
-    contextp->commandArgs(argc, argv);
+void nvboard_bind_all_pins(Vtop* top);
 
-    contextp->traceEverOn(true);
+int main() {
+    nvboard_bind_all_pins(&dut);
+    nvboard_init();
 
-    Vtop* top = new Vtop{contextp};
-
-    VerilatedFstC* tfp = new VerilatedFstC;
-    top->trace(tfp, 99);
-    tfp->open("waveform.fst");
-
-    for (int i = 0; i < 100 && !contextp->gotFinish(); i++) {
-        int a = rand() & 1;
-        int b = rand() & 1;
-
-        top->a = a;
-        top->b = b;
-
-        top->eval();
-
-        tfp->dump(contextp->time());
-
-        printf("time = %llu, a = %d, b = %d, f = %d\n",
-               (unsigned long long)contextp->time(),
-               a, b, (int)top->f);
-
-        assert(top->f == (a ^ b));
-
-        contextp->timeInc(1);
+    while (nvboard_update()) {
+        dut.eval();
     }
 
-    top->final();
-    tfp->close();
-
-    delete tfp;
-    delete top;
-    delete contextp;
+    dut.final();
+    nvboard_quit();
 
     return 0;
 }
