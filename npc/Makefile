@@ -18,18 +18,16 @@
 
 # wave: run
 # 	gtkwave $(NPC_DIR)/waveform.fst
+include $(NVBOARD_HOME)/scripts/nvboard.mk
+include ../Makefile
 
 NPC_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
-
 MAIN := $(NPC_DIR)/csrc/main.cpp
 TOP := $(NPC_DIR)/vsrc/top.v
 NXDC := $(NPC_DIR)/constr/top.nxdc
 AUTO_BIND := $(NPC_DIR)/build/auto_bind.cpp
 
 .DEFAULT_GOAL := run
-
-include $(NVBOARD_HOME)/scripts/nvboard.mk
-include ../Makefile
 
 YSYX_HOME := $(abspath $(NPC_DIR)/..)
 
