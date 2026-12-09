@@ -1,3 +1,9 @@
 top = alu
 
-
+a (SW2, SW1, SW0)
+b (SW5, SW4, SW3)
+sel (SW8, SW7, SW6)
+result (LD2, LD1, LD0)
+zero LD3
+overflow LD4
+carry LD5
