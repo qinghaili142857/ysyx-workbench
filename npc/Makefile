@@ -1,11 +1,11 @@
 NPC_DIR := $(abspath .)
 YSYX_HOME := $(abspath $(NPC_DIR)/..)
 
-TOPNAME := alu
+TOPNAME := shift
 
-CPP := $(NPC_DIR)/csrc/alu.cpp
-VERILOG := $(NPC_DIR)/vsrc/alu.v
-NXDC := $(NPC_DIR)/constr/alu.nxdc
+CPP := $(NPC_DIR)/csrc/$(TOPNAME).cpp
+VERILOG := $(NPC_DIR)/vsrc/$(TOPNAME).v
+NXDC := $(NPC_DIR)/constr/$(TOPNAME).nxdc
 AUTO_BIND := $(NPC_DIR)/build/auto_bind.cpp
 
 include $(NVBOARD_HOME)/scripts/nvboard.mk
