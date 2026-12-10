@@ -1,5 +1,25 @@
-top = top
+top=top
 
-a SW0
-b SW1
-f LD0
+# Clock and reset
+clk (BTNU)
+rst (BTNC)
+
+# SEG1: high 4 bits
+seg1a (SEG1A)
+seg1b (SEG1B)
+seg1c (SEG1C)
+seg1d (SEG1D)
+seg1e (SEG1E)
+seg1f (SEG1F)
+seg1g (SEG1G)
+dec1p (DEC1P)
+
+# SEG0: low 4 bits
+seg0a (SEG0A)
+seg0b (SEG0B)
+seg0c (SEG0C)
+seg0d (SEG0D)
+seg0e (SEG0E)
+seg0f (SEG0F)
+seg0g (SEG0G)
+dec0p (DEC0P)
