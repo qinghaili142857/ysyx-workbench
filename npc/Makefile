@@ -3,7 +3,7 @@ YSYX_HOME := $(abspath $(NPC_DIR)/..)
 
 TOPNAME := top
 
-CPP := $(NPC_DIR)/csrc/$(TOPNAME).cpp
+CPP := $(NPC_DIR)/csrc/$(TOPNAME).cpp 
 VERILOG := $(NPC_DIR)/vsrc/$(TOPNAME).v
 NXDC := $(NPC_DIR)/constr/$(TOPNAME).nxdc
 AUTO_BIND := $(NPC_DIR)/build/auto_bind.cpp
@@ -23,7 +23,7 @@ sim: $(AUTO_BIND) $(NVBOARD_ARCHIVE) $(CPP) $(VERILOG)
 		--top-module $(TOPNAME) \
 		-CFLAGS "-I$(NVBOARD_HOME)/usr/include" \
 		-LDFLAGS "$(NVBOARD_ARCHIVE) $(LDFLAGS)" \
-		vsrc/top.v vsrc/pc.v vsrc/cmp.v vsrc/ram.v vsrc/rom.v vsrc/seg7.v $(CPP) $(AUTO_BIND)
+		vsrc/top.v vsrc/pc.v vsrc/cmp.v vsrc/ram.v vsrc/rom.v vsrc/seg7.v csrc/diffTest.cpp csrc/sEMU.cpp $(AUTO_BIND)
 
 run: sim
 	$(NPC_DIR)/obj_dir/V$(TOPNAME)
