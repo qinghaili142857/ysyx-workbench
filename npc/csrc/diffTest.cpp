@@ -24,6 +24,15 @@ int check_regs(const uint8_t *dut_regs,
     return 0;
 }
 
+int check_pcs (const uint8_t dut_pc, const uint8_t ref_pc) {
+    if (dut_pc != ref_pc) {
+        printf("dut_pc: %d\n", dut_pc);
+        printf("ref_pc: %d\n", ref_pc);
+        return 1;
+    }
+    return 0;
+}
+
 int main() {
 
     Vtop* top = new Vtop;
@@ -39,7 +48,10 @@ int main() {
         }
         uint8_t* ref_regs = ref_get_regs();
 
-        int is_diff = check_regs(dut_regs, ref_regs);
+        uint8_t dut_pc = top->rootp->top__DOT__pc_addr__DOT__pc_out;
+        uint8_t ref_pc = ref_get_pcs();
+
+        int is_diff = check_regs(dut_regs, ref_regs) || check_pcs(dut_pc, ref_pc);
 
         if (is_diff) {
             printf("wrong\n");
